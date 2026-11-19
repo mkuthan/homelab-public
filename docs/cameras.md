@@ -15,12 +15,17 @@ Profile management: day/night
 
 Day conditions:
 
-* Auto
+* Exposure mode: manual
+* Shutter: 0 ~ 5
+* Gain: 0 ~ 25
+* Backlight: Off
+* Illuminator mode: manual
+* Illuminator brightness: 0
 
 Night conditions:
 
 * Exposure mode: manual
-* Shutter: 0 ~ as low as possible
+* Shutter: 0 ~ as low as possible (e.g 20)
 * Gain: 0 ~ 75
 * Backlight: WDR
 * Illuminator mode: manual
