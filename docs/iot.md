@@ -26,7 +26,7 @@ Trusted devices connected to Management LAN:
 
 SLZB-06 Zigbee CC2652P (PoE, channel 15), references:
 
-* <https://smlight.tech/product/slzb-06/>
+* <https://smlight.tech/products/slzb-06u>
 
 Sonoff ZBDogle-E (unused), references:
 
