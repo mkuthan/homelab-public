@@ -15,7 +15,7 @@ Password: `heisha`
 
 MQTT settings:
 
-- Server: `192.168.10.10`
+- Server: `192.168.15.30`
 - Port: `1883`
 - Credentials: `ansible-vault view host_vars/mqtt`
   

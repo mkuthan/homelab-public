@@ -197,27 +197,7 @@ module "frigate" {
   ]
 }
 
-module "mqtt" {
-  source = "../modules/lxc_container"
-
-  ostemplate = local.default_ostemplate
-
-  target_node = "pve1"
-  hostname    = "mqtt"
-
-  password        = var.default_password
-  ssh_public_keys = local.default_ssh_public_keys
-
-  cores  = 1
-  memory = 512
-
-  network_ip = "192.168.10.10/24"
-  network_gw = "192.168.10.1"
-
-  nameserver = "192.168.10.1"
-
-  unprivileged = true
-}
+# 192.168.10.10 - available
 
 module "free-llm" {
   source = "../modules/lxc_container"
@@ -550,6 +530,27 @@ module "apt-cacher" {
   unprivileged = true
 }
 
+module "mqtt" {
+  source = "../modules/lxc_container"
+
+  ostemplate = local.default_ostemplate
+
+  target_node = "pve1"
+  hostname    = "mqtt"
+
+  password        = var.default_password
+  ssh_public_keys = local.default_ssh_public_keys
+
+  cores  = 1
+  memory = 512
+
+  network_ip = "192.168.15.30/24"
+  network_gw = "192.168.15.1"
+
+  nameserver = "192.168.15.1"
+
+  unprivileged = true
+}
 
 # jump hosts
 

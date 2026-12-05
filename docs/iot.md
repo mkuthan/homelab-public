@@ -9,6 +9,7 @@
 * Solis Datalogger S2-WL-ST - `192.168.40.14`
 * Water meter (ESP32 + C1101) - `192.168.40.15`
 * Roomba 965 - `192.168.40.16`
+* HeishaMon Small v1.5 - `192.168.40.17`
 * Android TV Box - `192.168.40.20`
 * LG TV - `192.168.40.25`
 * Prusa 3D Printer - `192.168.40.30`
@@ -16,8 +17,7 @@
 
 Trusted devices connected to Management LAN:
 
-* HeishaMon Small v1.5 - `192.168.10.35`
-* Home Assistant Voice 1 - `192.168.10.36`
+* Home Assistant Voice 1 - `192.168.10.35`
 
 > [!TIP]
 > If you connect to device directly, use easy to remember IP address like `192.168.40.20`, `192.168.40.30`, etc.
