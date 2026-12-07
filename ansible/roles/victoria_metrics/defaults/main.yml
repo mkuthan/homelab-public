@@ -1,0 +1,7 @@
+victoria_metrics_ports:
+  - "8428:8428"
+
+victoria_metrics_storage_retention: "1050d"
+
+victoria_metrics_username: ""
+victoria_metrics_password: ""

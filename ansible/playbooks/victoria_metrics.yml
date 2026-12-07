@@ -1,0 +1,11 @@
+- hosts: victoria-metrics
+  roles:
+    - apt_proxy
+
+    - security
+
+    - docker
+    - victoria_metrics
+
+    - promtail
+    - hawser

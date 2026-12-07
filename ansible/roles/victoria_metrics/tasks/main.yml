@@ -1,0 +1,43 @@
+- name: Verify vault variables are defined
+  ansible.builtin.assert:
+    that:
+      - victoria_metrics_username is defined and victoria_metrics_username | length > 0
+      - victoria_metrics_password is defined and victoria_metrics_password | length > 0
+    fail_msg: "victoria_metrics_username and victoria_metrics_password must be defined in Ansible Vault"
+
+- name: Create /etc/victoria-metrics
+  ansible.builtin.file:
+    path: /etc/victoria-metrics
+    state: directory
+    mode: "0755"
+
+- name: Create VictoriaMetrics volume
+  community.docker.docker_volume:
+    volume_name: victoria-metrics-data
+
+- name: Create VictoriaMetrics container
+  community.docker.docker_container:
+    name: victoria-metrics
+    image: victoriametrics/victoria-metrics:latest
+
+    command:
+      - "-storageDataPath=/victoria-metrics-data"
+      - "-retentionPeriod={{ victoria_metrics_storage_retention }}"
+      - "-httpAuth.username={{ victoria_metrics_username }}"
+      - "-httpAuth.password={{ victoria_metrics_password }}"
+
+    volumes:
+      - victoria-metrics-data:/victoria-metrics-data:rw
+
+    ports: "{{ victoria_metrics_ports | default([]) }}"
+
+    networks: "{{ docker_networks }}"
+    comparisons: "{{ docker_comparisons }}"
+    image_name_mismatch: "{{ docker_image_name_mismatch }}"
+    state: "{{ docker_state }}"
+    restart_policy: "{{ docker_restart_policy }}"
+    pull: "{{ docker_pull }}"
+
+- name: Register VictoriaMetrics container name
+  ansible.builtin.set_fact:
+    victoria_metrics_container_name: "victoria-metrics"

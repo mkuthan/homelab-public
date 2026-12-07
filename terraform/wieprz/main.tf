@@ -197,7 +197,27 @@ module "frigate" {
   ]
 }
 
-# 192.168.10.10 - available
+module "victoria-metrics" {
+  source = "../modules/lxc_container"
+
+  ostemplate = local.default_ostemplate
+
+  target_node = "pve1"
+  hostname    = "victoria-metrics"
+
+  password        = var.default_password
+  ssh_public_keys = local.default_ssh_public_keys
+
+  cores  = 2
+  memory = 2048
+
+  network_ip = "192.168.10.10/24"
+  network_gw = "192.168.10.1"
+
+  nameserver = "192.168.10.1"
+
+  unprivileged = true
+}
 
 module "free-llm" {
   source = "../modules/lxc_container"

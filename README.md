@@ -67,6 +67,7 @@ Ansible playbooks manage all the services and configurations, for example:
 * Transmission
 * Uptime Kuma
 * Vaultwarden
+* VictoriaMetrics
 * Whoogle
 * Zigbee2MQTT
 * see [ansible/roles](ansible/roles) for more

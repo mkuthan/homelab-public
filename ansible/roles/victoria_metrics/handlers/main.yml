@@ -1,0 +1,5 @@
+- name: Restart victoria-metrics
+  community.docker.docker_container:
+    name: victoria-metrics
+    state: started
+    restart: true
