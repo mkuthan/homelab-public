@@ -20,6 +20,7 @@
 * [HeishaMon](https://github.com/kamaradclimber/heishamon-homeassistant)
 * [Home Connect](https://www.home-assistant.io/integrations/home_connect)
 * [IMGW-PIB Monitor](https://github.com/abnvle/ha-imgw-pib-monitor)
+* [InfluxDB](https://www.home-assistant.io/integrations/influxdb)
 * [iRobot Roomba](https://www.home-assistant.io/integrations/roomba)
 * [LG webOS TV](https://www.home-assistant.io/integrations/webostv/)
 * [Librus Synergia](https://github.com/LukMaverick/LibrusSynergiaHA)
@@ -63,7 +64,6 @@ Retired integrations:
 
 * AppDaemon
 * ESPHome Device Builder
-* Home Assistant MCP Server
 * Open Wake World
 * Pipper
 * SQLite Web
@@ -73,6 +73,7 @@ Retired integrations:
 
 Retired apps:
 
+* Home Assistant MCP Server
 * Music Assistant Server
 
 ## Dashboard add-ons
