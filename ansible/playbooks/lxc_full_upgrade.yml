@@ -49,8 +49,10 @@
 
     - name: Normalize service role names
       ansible.builtin.set_fact:
-        lxc_update_roles: "{{ lxc_update_roles | default([]) + [item if item is string else item.role] }}"
+        lxc_update_roles: "{{ lxc_update_roles | default([]) + [service_role if service_role is string else service_role.role] }}"
       loop: "{{ lxc_update_roles_raw }}"
+      loop_control:
+        loop_var: service_role
 
     - name: Apt upgrade
       ansible.builtin.include_role:
@@ -63,8 +65,10 @@
 
     - name: Update Docker containers via service roles
       ansible.builtin.include_role:
-        name: "{{ item }}"
+        name: "{{ lxc_service_role }}"
       loop: "{{ lxc_update_roles }}"
+      loop_control:
+        loop_var: lxc_service_role
       vars:
         docker_pull: always
 
