@@ -34,6 +34,9 @@
     volumes:
       - paperless-redisdata:/data:rw
 
+    healthcheck:
+      test: "{{ paperless_ngx_redis_healthcheck_test }}"
+
     networks: "{{ docker_networks }}"
     comparisons: "{{ docker_comparisons }}"
     image_name_mismatch: "{{ docker_image_name_mismatch }}"
@@ -55,6 +58,9 @@
     volumes:
       - paperless-pgdata18:/var/lib/postgresql:rw
 
+    healthcheck:
+      test: "{{ paperless_ngx_postgres_healthcheck_test }}"
+
     networks: "{{ docker_networks }}"
     comparisons: "{{ docker_comparisons }}"
     image_name_mismatch: "{{ docker_image_name_mismatch }}"
@@ -71,6 +77,9 @@
       - "gotenberg"
       - "--chromium-disable-javascript=true"
       - "--chromium-allow-list=file:///tmp/.*"
+
+    healthcheck:
+      test: "{{ paperless_ngx_gotenberg_healthcheck_test }}"
 
     networks: "{{ docker_networks }}"
     comparisons: "{{ docker_comparisons }}"

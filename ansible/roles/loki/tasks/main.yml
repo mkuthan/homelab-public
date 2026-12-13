@@ -42,3 +42,8 @@
 - name: Register Loki container name
   ansible.builtin.set_fact:
     loki_container_name: "loki"
+
+# grafana/loki is distroless, no shell in the image to create healthcheck
+- name: Wait for Loki to be ready
+  ansible.builtin.wait_for:
+    port: "{{ loki_ports[0] | split(':') | first }}"

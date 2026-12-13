@@ -6,3 +6,10 @@ immich_redis_version: "9"
 
 immich_ports:
   - "2283:2283"
+
+immich_redis_healthcheck_test:
+  [
+    "CMD",
+    "valkey-cli",
+    "ping",
+  ]

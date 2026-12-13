@@ -26,6 +26,9 @@
 
     ports: "{{ grafana_ports | default([]) }}"
 
+    healthcheck:
+      test: "{{ grafana_healthcheck_test }}"
+
     networks: "{{ docker_networks }}"
     comparisons: "{{ docker_comparisons }}"
     image_name_mismatch: "{{ docker_image_name_mismatch }}"

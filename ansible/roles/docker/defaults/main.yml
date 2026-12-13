@@ -9,7 +9,7 @@ docker_comparisons:
 
 docker_image_name_mismatch: recreate
 
-docker_state: started
+docker_state: healthy
 
 docker_restart_policy: unless-stopped
 

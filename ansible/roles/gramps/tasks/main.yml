@@ -16,6 +16,9 @@
     name: gramps-redis
     image: docker.io/valkey/valkey:{{ gramps_redis_version }}
 
+    healthcheck:
+      test: "{{ gramps_redis_healthcheck_test }}"
+
     networks: "{{ docker_networks }}"
     comparisons: "{{ docker_comparisons }}"
     image_name_mismatch: "{{ docker_image_name_mismatch }}"
@@ -50,6 +53,9 @@
 
     ports: "{{ gramps_ports | default([]) }}"
 
+    healthcheck:
+      test: "{{ gramps_healthcheck_test }}"
+
     networks: "{{ docker_networks }}"
     comparisons: "{{ docker_comparisons }}"
     image_name_mismatch: "{{ docker_image_name_mismatch }}"
@@ -67,3 +73,6 @@
     name: gramps-celery
     command: celery -A gramps_webapi.celery worker --loglevel=INFO --concurrency=1
     ports: []
+
+    healthcheck:
+      test: "{{ gramps_celery_healthcheck_test }}"

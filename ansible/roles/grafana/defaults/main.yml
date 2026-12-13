@@ -5,3 +5,12 @@ grafana_ports:
 
 grafana_admin_user: "admin"
 grafana_admin_password: ""
+
+grafana_healthcheck_test:
+  [
+    "CMD",
+    "wget",
+    "--spider",
+    "-q",
+    "http://localhost:3000/api/health",
+  ]

@@ -4,3 +4,25 @@ gramps_redis_version: "8-alpine"
 
 gramps_ports:
   - "5000:5000"
+
+gramps_healthcheck_test:
+  [
+    "CMD",
+    "wget",
+    "--spider",
+    "-q",
+    "http://localhost:5000/",
+  ]
+
+gramps_celery_healthcheck_test:
+  [
+    "CMD-SHELL",
+    "celery -b \"$GRAMPSWEB_CELERY_CONFIG__broker_url\" inspect ping",
+  ]
+
+gramps_redis_healthcheck_test:
+  [
+    "CMD",
+    "valkey-cli",
+    "ping",
+  ]

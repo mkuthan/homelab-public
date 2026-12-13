@@ -5,6 +5,15 @@ traefik_ports:
   - "443:443"
   - "8080:8080"
 
+traefik_healthcheck_test:
+  [
+    "CMD",
+    "wget",
+    "--spider",
+    "-q",
+    "http://localhost:8080/ping",
+  ]
+
 # ACME DNS-01 provider (duckdns or cloudflare).
 traefik_certificates_resolver: "duckdns"
 traefik_acme_email: "admin@example.com"

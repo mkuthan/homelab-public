@@ -59,6 +59,12 @@
     restart_policy: "{{ docker_restart_policy }}"
     pull: "{{ docker_pull }}"
 
+# no healthcheck: /-/healthy is behind basic auth (web.yml), no usable credentials inside the container
+# https://github.com/prometheus/prometheus/issues/18807
+- name: Wait for Prometheus to be ready
+  ansible.builtin.wait_for:
+    port: "{{ prometheus_ports[0] | split(':') | first }}"
+
 - name: Register Prometheus container name
   ansible.builtin.set_fact:
     prometheus_container_name: "prometheus"

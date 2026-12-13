@@ -7,6 +7,27 @@ paperless_ngx_gotenberg_version: "8.37"
 paperless_ngx_ports:
   - "8000:8000"
 
+paperless_ngx_redis_healthcheck_test:
+  [
+    "CMD",
+    "valkey-cli",
+    "ping",
+  ]
+
+paperless_ngx_postgres_healthcheck_test:
+  [
+    "CMD-SHELL",
+    "pg_isready -U paperless -d paperless",
+  ]
+
+paperless_ngx_gotenberg_healthcheck_test:
+  [
+    "CMD",
+    "curl",
+    "-fsS",
+    "http://localhost:3000/health",
+  ]
+
 paperless_ngx_admin_user: "admin"
 paperless_ngx_admin_password: ""
 paperless_ngx_secret_key: ""

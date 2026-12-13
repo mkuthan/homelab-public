@@ -57,6 +57,9 @@
 
     ports: "{{ omada_controller_prometheus_exporter_ports | default([]) }}"
 
+    healthcheck:
+      test: "{{ omada_controller_prometheus_exporter_healthcheck_test }}"
+
     networks: "{{ docker_networks }}"
     comparisons: "{{ docker_comparisons }}"
     image_name_mismatch: "{{ docker_image_name_mismatch }}"

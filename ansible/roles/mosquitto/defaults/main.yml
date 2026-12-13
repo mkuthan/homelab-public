@@ -1,4 +1,4 @@
-mosquitto_version: "latest"
+mosquitto_version: "2"
 mosquitto_exporter_version: "latest"
 
 mosquitto_ports:
@@ -10,3 +10,5 @@ mosquitto_users: []
 
 mosquitto_prometheus_exporter_ports:
   - "9234:9234"
+
+mosquitto_healthcheck_test: ["CMD", "nc", "-z", "127.0.0.1", "1883"]

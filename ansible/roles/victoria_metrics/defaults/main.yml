@@ -3,7 +3,11 @@ victoria_metrics_version: "latest"
 victoria_metrics_ports:
   - "8428:8428"
 
-victoria_metrics_storage_retention: "1050d"
+# 127.0.0.1, not localhost: VM listens on IPv4 only
+victoria_metrics_healthcheck_test:
+  ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8428/health"]
+
+victoria_metrics_storage_retention: "10y"
 
 victoria_metrics_username: ""
 victoria_metrics_password: ""

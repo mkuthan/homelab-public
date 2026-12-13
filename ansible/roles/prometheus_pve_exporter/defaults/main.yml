@@ -3,3 +3,12 @@ prometheus_pve_exporter_version: "latest"
 prometheus_pve_exporter_ports: []
 
 prometheus_pve_exporter_user: "prometheus@pve"
+
+prometheus_pve_exporter_healthcheck_test:
+  [
+    "CMD",
+    "wget",
+    "--spider",
+    "-q",
+    "http://localhost:9221/metrics",
+  ]

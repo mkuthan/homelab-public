@@ -1,3 +1,12 @@
 tika_version: "latest-full"
 
 tika_ports: []
+
+tika_healthcheck_test:
+  [
+    "CMD",
+    "wget",
+    "--spider",
+    "-q",
+    "http://localhost:9998/version",
+  ]

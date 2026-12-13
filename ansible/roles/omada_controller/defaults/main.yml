@@ -15,5 +15,14 @@ omada_controller_prometheus_exporter_ports:
 
 omada_controller_prometheus_exporter_site: "Default"
 
+omada_controller_prometheus_exporter_healthcheck_test:
+  [
+    "CMD",
+    "wget",
+    "--spider",
+    "-q",
+    "http://localhost:9202/metrics",
+  ]
+
 omada_controller_prometheus_exporter_user: "viewer"
 omada_controller_prometheus_exporter_password: ""

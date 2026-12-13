@@ -4,3 +4,12 @@ adguard_ports:
   - 53:53/tcp # plain DNS
   - 53:53/udp # plain DNS
   - 3000:3000 # admin
+
+adguard_healthcheck_test:
+  [
+    "CMD",
+    "wget",
+    "--spider",
+    "-q",
+    "http://localhost:3000/",
+  ]
