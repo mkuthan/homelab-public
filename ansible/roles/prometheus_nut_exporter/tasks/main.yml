@@ -1,7 +1,7 @@
 - name: Create Prometheus NUT exporter container
   community.docker.docker_container:
     name: prometheus-nut-exporter
-    image: druggeri/nut_exporter:latest
+    image: druggeri/nut_exporter:{{ prometheus_nut_exporter_version }}
 
     env:
       NUT_EXPORTER_VARIABLES: "{{ prometheus_nut_exporter_vars | join(',') }}"

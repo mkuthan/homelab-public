@@ -1,3 +1,5 @@
+prometheus_version: "latest"
+
 prometheus_ports:
   - "9090:9090"
 

@@ -1,3 +1,5 @@
+prometheus_pve_exporter_version: "latest"
+
 prometheus_pve_exporter_ports: []
 
 prometheus_pve_exporter_user: "prometheus@pve"

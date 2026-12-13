@@ -1,3 +1,5 @@
+z2m_version: "2"
+
 z2m_ports:
   - "8080:8080"
 

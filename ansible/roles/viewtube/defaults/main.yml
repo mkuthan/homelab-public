@@ -1,0 +1,4 @@
+viewtube_version: "nightly"
+viewtube_mongodb_version: "7"
+viewtube_redis_version: "7"
+

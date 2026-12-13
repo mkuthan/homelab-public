@@ -1,3 +1,5 @@
+victoria_metrics_version: "latest"
+
 victoria_metrics_ports:
   - "8428:8428"
 

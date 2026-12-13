@@ -7,7 +7,7 @@
 - name: Create Stirling-PDF container
   community.docker.docker_container:
     name: stirling-pdf
-    image: stirlingtools/stirling-pdf:latest
+    image: stirlingtools/stirling-pdf:{{ stirling_pdf_version }}
 
     env:
       SECURITY_ENABLELOGIN: "false"

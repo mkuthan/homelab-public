@@ -1,3 +1,5 @@
+grafana_version: "latest"
+
 grafana_ports:
   - "3000:3000"
 

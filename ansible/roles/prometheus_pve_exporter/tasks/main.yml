@@ -7,7 +7,7 @@
 - name: Create Prometheus PVE exporter container
   community.docker.docker_container:
     name: prometheus-pve-exporter
-    image: prompve/prometheus-pve-exporter:latest
+    image: prompve/prometheus-pve-exporter:{{ prometheus_pve_exporter_version }}
 
     env:
       PVE_USER: "{{ prometheus_pve_exporter_user }}"

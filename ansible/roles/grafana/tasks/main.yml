@@ -14,7 +14,7 @@
 - name: Create Grafana container
   community.docker.docker_container:
     name: grafana
-    image: grafana/grafana:latest
+    image: grafana/grafana:{{ grafana_version }}
 
     env:
       GF_SECURITY_ADMIN_USER: "{{ grafana_admin_user }}"

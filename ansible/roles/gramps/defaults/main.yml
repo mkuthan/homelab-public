@@ -1,2 +1,6 @@
+# https://github.com/gramps-project/gramps-web-docs/blob/main/examples/docker-compose-base/docker-compose.yml
+gramps_version: "latest"
+gramps_redis_version: "8-alpine"
+
 gramps_ports:
   - "5000:5000"

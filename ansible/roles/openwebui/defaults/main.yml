@@ -1,3 +1,5 @@
+openwebui_version: "main"
+
 openwebui_ports: []
 
 openwebui_enable_ollama_api: true

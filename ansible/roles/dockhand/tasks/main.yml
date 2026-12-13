@@ -5,7 +5,7 @@
 - name: Create Dockhand container
   community.docker.docker_container:
     name: dockhand
-    image: fnsys/dockhand:latest
+    image: fnsys/dockhand:{{ dockhand_version }}
 
     env:
       ORIGIN: "https://dockhand.{{ ansible_facts['domain'] }}"

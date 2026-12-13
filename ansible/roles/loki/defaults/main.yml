@@ -1,2 +1,4 @@
+loki_version: "latest"
+
 loki_ports:
   - "3100:3100"

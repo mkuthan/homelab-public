@@ -1,3 +1,5 @@
+hawser_version: "latest"
+
 hawser_ports:
   - "2376:2376"
 

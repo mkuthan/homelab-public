@@ -1,3 +1,9 @@
+# https://github.com/paperless-ngx/paperless-ngx/blob/dev/docker/compose/docker-compose.postgres-tika.yml
+paperless_ngx_version: "latest"
+paperless_ngx_postgres_version: "18"
+paperless_ngx_redis_version: "9-alpine"
+paperless_ngx_gotenberg_version: "8.37"
+
 paperless_ngx_ports:
   - "8000:8000"
 

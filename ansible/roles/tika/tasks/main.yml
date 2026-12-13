@@ -1,7 +1,7 @@
 - name: Create Tika container
   community.docker.docker_container:
     name: "tika"
-    image: apache/tika:latest-full
+    image: apache/tika:{{ tika_version }}
 
     ports: "{{ tika_ports | default([]) }}"
 

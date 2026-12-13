@@ -31,7 +31,7 @@
 - name: Create Redis container
   community.docker.docker_container:
     name: searxng-redis
-    image: docker.io/valkey/valkey:8-alpine
+    image: docker.io/valkey/valkey:{{ searxng_redis_version }}
 
     volumes:
       - searxng-redis-data:/data:rw
@@ -48,7 +48,7 @@
 - name: Create SearXNG container
   community.docker.docker_container:
     name: "searxng"
-    image: searxng/searxng:latest
+    image: searxng/searxng:{{ searxng_version }}
 
     env:
       SEARXNG_BASE_URL: "https://searxng.{{ ansible_facts['domain'] }}"

@@ -18,7 +18,7 @@
 - name: Create VictoriaMetrics container
   community.docker.docker_container:
     name: victoria-metrics
-    image: victoriametrics/victoria-metrics:latest
+    image: victoriametrics/victoria-metrics:{{ victoria_metrics_version }}
 
     command:
       - "-storageDataPath=/victoria-metrics-data"

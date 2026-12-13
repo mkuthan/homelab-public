@@ -13,7 +13,7 @@
 - name: Create FreeLLM container
   community.docker.docker_container:
     name: freellm
-    image: ghcr.io/tashfeenahmed/freellmapi:latest
+    image: ghcr.io/tashfeenahmed/freellmapi:{{ free_llm_version }}
 
     env:
       NODE_ENV: "production"

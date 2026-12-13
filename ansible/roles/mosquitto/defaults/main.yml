@@ -1,3 +1,6 @@
+mosquitto_version: "latest"
+mosquitto_exporter_version: "latest"
+
 mosquitto_ports:
   - "1883:1883"
   - "9001:9001"

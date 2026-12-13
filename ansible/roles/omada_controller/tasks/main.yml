@@ -15,7 +15,7 @@
 - name: Create Omada controller container
   community.docker.docker_container:
     name: omada-controller
-    image: mbentley/omada-controller:6 # expect breaking changes with major version updates
+    image: mbentley/omada-controller:{{ omada_controller_version }} # expect breaking changes with major version updates
 
     volumes:
       - omada-data:/opt/tplink/EAPController/data:rw
@@ -46,7 +46,7 @@
 - name: Create Omada Prometheus exporter container
   community.docker.docker_container:
     name: omada-prometheus-exporter
-    image: chhaley/omada_exporter:latest
+    image: chhaley/omada_exporter:{{ omada_controller_exporter_version }}
 
     env:
       OMADA_HOST: "https://{{ omada_controller_container_name }}:8043"

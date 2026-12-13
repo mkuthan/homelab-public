@@ -20,7 +20,7 @@
 - name: Create Loki container
   community.docker.docker_container:
     name: loki
-    image: grafana/loki:latest
+    image: grafana/loki:{{ loki_version }}
 
     command: -config.file=/etc/loki/config.yml
 

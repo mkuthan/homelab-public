@@ -1,2 +1,4 @@
+stirling_pdf_version: "latest"
+
 stirling_pdf_ports:
   - "8080:8080"

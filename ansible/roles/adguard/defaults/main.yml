@@ -1,3 +1,5 @@
+adguard_version: "latest"
+
 adguard_ports:
   - 53:53/tcp # plain DNS
   - 53:53/udp # plain DNS

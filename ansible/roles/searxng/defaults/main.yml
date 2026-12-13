@@ -1,1 +1,4 @@
+searxng_version: "latest"
+searxng_redis_version: "8-alpine"
+
 searxng_ports: []

@@ -1,3 +1,6 @@
+frigate_version: "0.18.2"
+frigate_config_version: "0.18-0"
+
 frigate_ports:
   - "5000:5000"
   - "8971:8971"

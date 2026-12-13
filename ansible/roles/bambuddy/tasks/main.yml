@@ -49,7 +49,7 @@
 - name: Create Bambuddy container
   community.docker.docker_container:
     name: bambuddy
-    image: ghcr.io/maziggy/bambuddy:latest
+    image: ghcr.io/maziggy/bambuddy:{{ bambuddy_version }}
 
     volumes:
       - bambuddy-data:/app/data

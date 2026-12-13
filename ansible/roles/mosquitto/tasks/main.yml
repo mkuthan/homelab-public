@@ -36,7 +36,7 @@
     - name: Encrypt Mosquitto passwords
       community.docker.docker_container:
         name: mosquitto-passwd
-        image: eclipse-mosquitto:latest
+        image: eclipse-mosquitto:{{ mosquitto_version }}
         command: "mosquitto_passwd -b /mosquitto/config/passwd {{ item.key }} {{ item.value }}"
         volumes:
           - "/etc/mosquitto/passwd:/mosquitto/config/passwd"
@@ -55,7 +55,7 @@
 - name: Create Mosquitto container
   community.docker.docker_container:
     name: mosquitto
-    image: eclipse-mosquitto:latest
+    image: eclipse-mosquitto:{{ mosquitto_version }}
 
     volumes:
       - /etc/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
@@ -78,7 +78,7 @@
 - name: Create Mosquitto Prometheus exporter container
   community.docker.docker_container:
     name: mosquitto-prometheus-exporter
-    image: sapcc/mosquitto-exporter:latest
+    image: sapcc/mosquitto-exporter:{{ mosquitto_exporter_version }}
 
     env:
       BROKER_ENDPOINT: "tcp://{{ mosquitto_container_name }}:1883"

@@ -1,7 +1,7 @@
 - name: Create Whoogle container
   community.docker.docker_container:
     name: whoogle
-    image: benbusby/whoogle-search:latest
+    image: benbusby/whoogle-search:{{ whoogle_version }}
 
     env:
       WHOOGLE_CONFIG_URL: "https://whoogle.{{ ansible_facts['domain'] }}"

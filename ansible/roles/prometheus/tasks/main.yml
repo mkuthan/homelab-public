@@ -35,7 +35,7 @@
 - name: Create Prometheus container
   community.docker.docker_container:
     name: prometheus
-    image: prom/prometheus:latest
+    image: prom/prometheus:{{ prometheus_version }}
 
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"

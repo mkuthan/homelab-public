@@ -22,7 +22,7 @@
 - name: Create Zigbee2MQTT container
   community.docker.docker_container:
     name: zigbee2mqtt
-    image: koenkk/zigbee2mqtt:2
+    image: koenkk/zigbee2mqtt:{{ z2m_version }}
 
     env:
       TZ: "{{ timezone | default('UTC') }}"

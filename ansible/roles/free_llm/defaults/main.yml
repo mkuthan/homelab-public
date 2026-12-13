@@ -1,3 +1,5 @@
+free_llm_version: "latest"
+
 free_llm_ports:
   - "3001:3001"
 

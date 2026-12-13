@@ -14,7 +14,7 @@
 - name: Create Vaultwarden container
   community.docker.docker_container:
     name: vaultwarden
-    image: vaultwarden/server:latest
+    image: vaultwarden/server:{{ vaultwarden_version }}
 
     env:
       DOMAIN: "https://vaultwarden.{{ ansible_facts['domain'] }}"
@@ -49,7 +49,7 @@
 - name: Create Vaultwarden backup container
   community.docker.docker_container:
     name: "vaultwarden-backup"
-    image: bruceforce/vaultwarden-backup:latest
+    image: bruceforce/vaultwarden-backup:{{ vaultwarden_backup_version }}
 
     env:
       BACKUP_DIR: "/data/backup"

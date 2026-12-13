@@ -1,3 +1,6 @@
+vaultwarden_version: "latest"
+vaultwarden_backup_version: "latest"
+
 vaultwarden_ports:
   - "80:80"
 

@@ -1,3 +1,5 @@
+jellyfin_version: "latest"
+
 jellyfin_ports:
   - "8096:8096"
   - "8920:8920"

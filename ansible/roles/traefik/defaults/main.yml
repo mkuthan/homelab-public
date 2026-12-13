@@ -1,3 +1,5 @@
+traefik_version: "latest"
+
 traefik_ports:
   - "80:80"
   - "443:443"

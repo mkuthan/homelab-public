@@ -21,7 +21,7 @@
 - name: Create Jellyfin container
   community.docker.docker_container:
     name: jellyfin
-    image: jellyfin/jellyfin:latest
+    image: jellyfin/jellyfin:{{ jellyfin_version }}
 
     env:
       TZ: "{{ timezone | default('UTC') }}"

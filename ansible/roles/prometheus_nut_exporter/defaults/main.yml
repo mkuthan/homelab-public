@@ -1,3 +1,5 @@
+prometheus_nut_exporter_version: "latest"
+
 prometheus_nut_exporter_ports: []
 
 # NUT variables exported as Prometheus metrics.

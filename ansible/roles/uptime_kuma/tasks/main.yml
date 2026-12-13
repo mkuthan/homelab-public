@@ -7,7 +7,7 @@
 - name: Create Uptime Kuma container
   community.docker.docker_container:
     name: uptime-kuma
-    image: louislam/uptime-kuma:latest
+    image: louislam/uptime-kuma:{{ uptime_kuma_version }}
 
     volumes:
       - uptime_kuma-data:/app/data:rw

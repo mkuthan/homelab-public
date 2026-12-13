@@ -1,2 +1,4 @@
+dockhand_version: "latest"
+
 dockhand_ports:
   - "3000:3000"

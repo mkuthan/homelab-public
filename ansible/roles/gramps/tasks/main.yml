@@ -1,5 +1,3 @@
-# https://github.com/gramps-project/gramps-web-docs/blob/main/examples/docker-compose-base/docker-compose.yml
-
 - name: Create Gramps volumes
   community.docker.docker_volume:
     volume_name: "{{ item }}"
@@ -16,7 +14,7 @@
 - name: Create Gramps Redis container
   community.docker.docker_container:
     name: gramps-redis
-    image: docker.io/valkey/valkey:8-alpine
+    image: docker.io/valkey/valkey:{{ gramps_redis_version }}
 
     networks: "{{ docker_networks }}"
     comparisons: "{{ docker_comparisons }}"
@@ -28,7 +26,7 @@
 - name: Create Gramps container
   community.docker.docker_container: &gramps_container
     name: gramps
-    image: ghcr.io/gramps-project/grampsweb:latest
+    image: ghcr.io/gramps-project/grampsweb:{{ gramps_version }}
 
     env:
       GRAMPSWEB_TREE: "Gramps"

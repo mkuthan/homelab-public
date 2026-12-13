@@ -14,7 +14,7 @@
 - name: Create Mailrise container
   community.docker.docker_container:
     name: mailrise
-    image: yoryan/mailrise:latest
+    image: yoryan/mailrise:{{ mailrise_version }}
 
     volumes:
       - /etc/mailrise/mailrise.yml:/etc/mailrise.conf:ro

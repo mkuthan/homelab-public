@@ -7,7 +7,7 @@
 - name: Create Ollama container
   community.docker.docker_container:
     name: "ollama"
-    image: ollama/ollama:latest
+    image: ollama/ollama:{{ ollama_version }}
 
     volumes:
       - ollama-data:/root/.ollama:rw

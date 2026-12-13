@@ -11,7 +11,7 @@
 - name: Create Hawser container
   community.docker.docker_container:
     name: hawser
-    image: ghcr.io/finsys/hawser:latest
+    image: ghcr.io/finsys/hawser:{{ hawser_version }}
 
     env:
       TOKEN: "{{ hawser_token }}"

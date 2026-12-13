@@ -13,7 +13,7 @@
 - name: Create Viewtube MongoDb container
   community.docker.docker_container:
     name: viewtube-mongodb
-    image: mongo:7
+    image: mongo:{{ viewtube_mongodb_version }}
 
     networks:
       - name: viewtube-network
@@ -34,7 +34,7 @@
 - name: Create Viewtube Redis container
   community.docker.docker_container:
     name: viewtube-redis
-    image: redis:7
+    image: redis:{{ viewtube_redis_version }}
 
     networks:
       - name: viewtube-network
@@ -55,7 +55,7 @@
 - name: Create Viewtube container
   community.docker.docker_container:
     name: viewtube
-    image: mauriceo/viewtube:nightly
+    image: mauriceo/viewtube:{{ viewtube_version }}
 
     ports:
       - "8066:8066"

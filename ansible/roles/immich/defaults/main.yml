@@ -1,2 +1,8 @@
+# https://github.com/immich-app/immich/blob/main/docker/docker-compose.yml
+immich_server_version: "release"
+immich_machine_learning_version: "release-openvino"
+immich_postgres_version: "14-vectorchord0.4.3-pgvectors0.2.0"
+immich_redis_version: "9"
+
 immich_ports:
   - "2283:2283"

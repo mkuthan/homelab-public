@@ -8,7 +8,7 @@
 - name: Create AdGuard container
   community.docker.docker_container:
     name: adguard
-    image: adguard/adguardhome:latest
+    image: adguard/adguardhome:{{ adguard_version }}
 
     volumes:
       - adguard-conf:/opt/adguardhome/conf:rw

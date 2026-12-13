@@ -42,7 +42,7 @@
 - name: Create Traefik container
   community.docker.docker_container:
     name: traefik
-    image: traefik:latest
+    image: traefik:{{ traefik_version }}
 
     env:
       CF_DNS_API_TOKEN: '{{ traefik_cf_api_token | default("") }}'

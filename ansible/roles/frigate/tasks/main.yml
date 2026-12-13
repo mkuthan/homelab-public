@@ -54,7 +54,7 @@
 - name: Create Frigate container
   community.docker.docker_container:
     name: frigate
-    image: ghcr.io/blakeblackshear/frigate:0.18.2
+    image: ghcr.io/blakeblackshear/frigate:{{ frigate_version }}
 
     env:
       FRIGATE_RTSP_PASSWORD: "{{ frigate_rtsp_password }}"

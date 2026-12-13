@@ -1,3 +1,5 @@
+mailrise_version: "latest"
+
 mailrise_ports: []
 
 # Where Mailrise forwards every message (e.g. a chat webhook or mailto: URL).
