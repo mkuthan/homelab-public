@@ -118,7 +118,7 @@ service vm:147 (pve1, started)
 Create user with limited permissions for prometheus exporter:
 
 * Permissions → User: `exporter@pve` with `PVEAuditor` role
-* Permissions → User: `ansible@pve` with `PVEAuditor` role
+* Permissions → User: `ansible@pve` with `PVEAuditor`, `Datastore.AllocateSpace` and `VM.Backup` roles
 
 ### Notifications
 
