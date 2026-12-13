@@ -56,6 +56,11 @@
       ansible.builtin.include_role:
         name: apt_upgrade
 
+    # include_role scopes role defaults to that role only; service roles need docker defaults in play scope
+    - name: Load shared Docker defaults
+      ansible.builtin.include_vars:
+        file: "{{ playbook_dir }}/../roles/docker/defaults/main.yml"
+
     - name: Update Docker containers via service roles
       ansible.builtin.include_role:
         name: "{{ item }}"
