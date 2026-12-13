@@ -1,8 +1,11 @@
-- hosts: proxmox_all_lxc
+- hosts: proxmox_all_lxc:!dev
   serial: 1
   vars:
     # Special guard to update all
     lxc_update_all: false
+    # Hosts that should not be backed up (e.g. the backup server itself).
+    lxc_backup_exclude:
+      - pbs
     # Hosts whose playbook name does not match the hostname (with "-" -> "_").
     proxmox_lxc_playbook_overrides:
       z2m-1: z2m
@@ -35,6 +38,7 @@
         wait_timeout: 600
         validate_certs: false
       delegate_to: localhost
+      when: inventory_hostname not in lxc_backup_exclude
       tags:
         - backup
 
