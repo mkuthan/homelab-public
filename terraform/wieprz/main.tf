@@ -253,7 +253,7 @@ module "dockhand" {
   ssh_public_keys = local.default_ssh_public_keys
 
   cores  = 1
-  memory = 512
+  memory = 1024
 
   network_ip = "192.168.10.12/24"
   network_gw = "192.168.10.1"
