@@ -3,3 +3,5 @@
     upgrade: dist
     update_cache: true
     clean: true
+    autoremove: true
+    purge: true

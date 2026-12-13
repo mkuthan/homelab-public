@@ -5,9 +5,12 @@
   ansible.builtin.set_fact:
     docker_prune_installed: "{{ 'docker-ce' in ansible_facts.packages }}"
 
-- name: Prune Docker dangling images
+# volumes intentionally not pruned
+- name: Prune Docker unused images, containers, networks and builder cache
   community.docker.docker_prune:
     images: true
-    images_filters:
-      dangling: true
+    containers: true
+    networks: true
+    builder_cache: true
+    builder_cache_all: true
   when: docker_prune_installed

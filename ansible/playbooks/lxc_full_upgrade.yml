@@ -1,0 +1,68 @@
+- hosts: proxmox_all_lxc
+  serial: 1
+  vars:
+    # Special guard to update all
+    lxc_update_all: false
+    # Hosts whose playbook name does not match the hostname (with "-" -> "_").
+    proxmox_lxc_playbook_overrides:
+      z2m-1: z2m
+      traefik-0: proxmox_traefik
+      traefik-1: proxmox_traefik
+      lxc15: proxmox_jump_host
+      lxc20: proxmox_jump_host
+      lxc30: proxmox_jump_host
+      lxc40: proxmox_jump_host
+      lxc50: proxmox_jump_host
+  tasks:
+    - name: Verify single target or opt-in to all
+      ansible.builtin.assert:
+        that:
+          - (ansible_play_hosts | length == 1) or (lxc_update_all | default(false) | bool)
+        fail_msg: "Refusing to update: target exactly one LXC (-l <host>) or pass -e lxc_update_all=true."
+
+    - name: Backup LXC to Proxmox Backup Server before update
+      community.proxmox.proxmox_backup:
+        api_host: "{{ lookup('ansible.builtin.env', 'PROXMOX_URL') | urlsplit('hostname') }}"
+        api_port: "{{ lookup('ansible.builtin.env', 'PROXMOX_URL') | urlsplit('port') }}"
+        api_user: "{{ lookup('ansible.builtin.env', 'PROXMOX_USER') }}"
+        api_password: "{{ lookup('ansible.builtin.env', 'PROXMOX_PASSWORD') }}"
+        storage: pbs
+        mode: include
+        vmids:
+          - "{{ proxmox_vmid | int }}"
+        node: "{{ proxmox_node }}"
+        wait: true
+        wait_timeout: 600
+        validate_certs: false
+      delegate_to: localhost
+      tags:
+        - backup
+
+    - name: Load service roles from the host's playbook
+      ansible.builtin.set_fact:
+        lxc_update_roles_raw: >-
+          {{ (lookup('ansible.builtin.file',
+                playbook_dir + '/' +
+                (proxmox_lxc_playbook_overrides | default({})).get(
+                  inventory_hostname, inventory_hostname | replace('-', '_')) + '.yml')
+              | from_yaml)[0].roles }}
+
+    - name: Normalize service role names
+      ansible.builtin.set_fact:
+        lxc_update_roles: "{{ lxc_update_roles | default([]) + [item if item is string else item.role] }}"
+      loop: "{{ lxc_update_roles_raw }}"
+
+    - name: Apt upgrade
+      ansible.builtin.include_role:
+        name: apt_upgrade
+
+    - name: Update Docker containers via service roles
+      ansible.builtin.include_role:
+        name: "{{ item }}"
+      loop: "{{ lxc_update_roles }}"
+      vars:
+        docker_pull: always
+
+    - name: Cleanup Docker
+      ansible.builtin.include_role:
+        name: docker_prune

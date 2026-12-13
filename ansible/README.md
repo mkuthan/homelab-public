@@ -19,7 +19,7 @@ pipx upgrade --include-injected ansible ansible-lint
 Install extra Python dependencies:
 
 ```bash
-pipx inject ansible requests netaddr
+pipx inject ansible requests netaddr proxmoxer
 ```
 
 Install Ansible roles:
@@ -36,6 +36,9 @@ ansible-galaxy install -r requirements.yml  --force
 
 ## Ansible setup
 
+All sensitive data is configured as environment variables.
+See `.envrc.default` files for a list of required variables.
+
 All host and group variables are encrypted with Ansible vault, password file is `.vault`.
 
 ## Ansible commands
@@ -46,19 +49,26 @@ Show inventory:
 ansible-inventory --graph
 ```
 
-Update LXC containers:
+Full upgrade of LXC containers (backup, apt, Docker, cleanup):
 
 ```bash
-ansible-playbook playbooks/lxc_upgrade.yml
+ansible-playbook playbooks/lxc_full_upgrade.yml -l [host]
+ansible-playbook playbooks/lxc_full_upgrade.yml -e lxc_update_all=true
 ```
 
-Update Docker containers:
+Apt upgrade LXC containers:
+
+```bash
+ansible-playbook playbooks/lxc_apt_upgrade.yml
+```
+
+Recreate Docker containers with latest images (single service playbook):
 
 ```bash
 ansible-playbook -e docker_pull=always [playbook]
 ```
 
-Prune Docker dangling images:
+Prune unused Docker images, containers, networks and builder cache:
 
 ```bash
 ansible-playbook playbooks/lxc_docker_prune.yml

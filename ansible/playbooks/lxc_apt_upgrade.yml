@@ -2,4 +2,4 @@
   serial: 1
   ignore_unreachable: true
   roles:
-    - upgrade
+    - apt_upgrade
