@@ -15,6 +15,7 @@
 - name: Install packages
   ansible.builtin.apt:
     name: "{{ dev_packages }}"
+    update_cache: true
 
 - name: Add user
   ansible.builtin.user:

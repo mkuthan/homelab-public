@@ -5,6 +5,8 @@
     - security
 
     - docker
+    # The registry host must not proxy its own traffic
+    # - docker_proxy
     - docker_registry
 
     - promtail

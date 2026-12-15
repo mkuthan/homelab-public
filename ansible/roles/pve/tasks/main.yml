@@ -27,6 +27,7 @@
 - name: Install packages
   ansible.builtin.apt:
     name: "{{ pve_packages | default([]) }}"
+    update_cache: true
 
 - name: Limit ZFS memory usage to 8GB
   ansible.builtin.copy:

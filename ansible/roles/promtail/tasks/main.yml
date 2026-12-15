@@ -30,6 +30,7 @@
 - name: Install promtail
   ansible.builtin.apt:
     name: promtail
+    update_cache: true
 
 - name: Add the promtail user to systemd-journal group
   ansible.builtin.user:

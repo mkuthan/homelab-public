@@ -1,6 +1,7 @@
 - hosts: apt-cacher
   roles:
-    - apt_proxy
+    # The cache host must not proxy its own traffic
+    # - apt_proxy
 
     - security
 

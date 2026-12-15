@@ -17,3 +17,4 @@
 - name: Install Proxmox Backup Server
   ansible.builtin.apt:
     name: proxmox-backup-server
+    update_cache: true

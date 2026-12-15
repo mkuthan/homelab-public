@@ -537,9 +537,8 @@ module "apt-cacher" {
   password        = var.default_password
   ssh_public_keys = local.default_ssh_public_keys
 
-  cores       = 1
-  memory      = 512
-  rootfs_size = "20G"
+  cores  = 1
+  memory = 512
 
   network_ip  = "192.168.15.20/24"
   network_gw  = "192.168.15.1"
@@ -548,6 +547,19 @@ module "apt-cacher" {
   nameserver = "192.168.15.1"
 
   unprivileged = true
+
+  # Cache blobs live on the host, not in the container rootfs.
+  # Create the source directory and give it to the container root (UID 100000) first:
+  #   mkdir -p /mnt/usb1/apt-cacher
+  #   chown 100000:100000 /mnt/usb1/apt-cacher
+  bind_mounts = [
+    {
+      volume = "/mnt/usb1/apt-cacher"
+      mp     = "/var/cache/apt-cacher-ng"
+      shared = true
+      backup = false
+    }
+  ]
 }
 
 module "docker-registry" {

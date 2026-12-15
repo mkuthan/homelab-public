@@ -30,11 +30,11 @@
 
 - name: Install Docker
   ansible.builtin.apt:
-    name: "{{ item }}"
-  loop:
-    - docker-ce
-    - docker-ce-cli
-    - containerd.io
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+    update_cache: true
 
 - name: Create Docker network
   community.docker.docker_network:

@@ -42,3 +42,4 @@
 - name: Install Tailscale
   ansible.builtin.apt:
     name: tailscale
+    update_cache: true

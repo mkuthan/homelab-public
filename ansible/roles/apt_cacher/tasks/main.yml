@@ -1,6 +1,19 @@
 - name: Install apt-cacher-ng
   ansible.builtin.apt:
     name: apt-cacher-ng
+    update_cache: true
+
+# The cache directory is a bind mount owned by the container root, but the
+# daemon writes to it as the apt-cacher-ng user.
+- name: Ensure apt-cacher-ng cache directory is writable
+  ansible.builtin.file:
+    path: /var/cache/apt-cacher-ng
+    state: directory
+    owner: apt-cacher-ng
+    group: apt-cacher-ng
+    mode: "0755"
+  notify:
+    - Restart apt-cacher-ng
 
 - name: Configure apt-cacher-ng
   ansible.builtin.template:
