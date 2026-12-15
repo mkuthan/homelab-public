@@ -5,4 +5,5 @@ Remap-debrep: file:deb_mirrors.gz /debian ; file:backends_debian
 
 PassThroughPattern: .*
 
-ExThreshold: 4
+# Unreferenced files expire after 180 days
+ExThreshold: 180
