@@ -12,6 +12,7 @@ dev_packages:
   - sudo
   - vim
   - wget
+  - zsh
   # dev
   - build-essential
   - git

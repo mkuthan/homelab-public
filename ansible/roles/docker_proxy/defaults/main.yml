@@ -1,0 +1,14 @@
+docker_proxy_host: "{{ hostvars['docker-registry']['ansible_host'] | default('') }}"
+
+docker_proxy_enabled: "{{ docker_proxy_host | length > 0 }}"
+
+# One pull-through cache per upstream, see roles/docker_registry. The containerd
+# image store reads these from /etc/docker/certs.d/<registry>/hosts.toml, so the
+# image references themselves stay untouched.
+docker_proxy_registries:
+  - name: "docker.io"
+    server: "https://registry-1.docker.io"
+    port: 5000
+  - name: "ghcr.io"
+    server: "https://ghcr.io"
+    port: 5001

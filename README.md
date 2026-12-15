@@ -35,6 +35,7 @@ Ansible playbooks manage all the services and configurations, for example:
 * Backup Ninja
 * Bambuddy
 * Docker
+* Docker Registry
 * Dockhand
 * Fluent Bit
 * Free LLM

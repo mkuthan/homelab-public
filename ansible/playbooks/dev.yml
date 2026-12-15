@@ -3,6 +3,7 @@
     - apt_proxy
 
     - docker
+    - docker_proxy
     - security
     - tailscale
 

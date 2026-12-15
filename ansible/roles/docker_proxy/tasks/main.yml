@@ -1,0 +1,69 @@
+# Per-registry mirrors are only read from /etc/docker/certs.d when the containerd
+# image store is enabled. The classic store is deprecated, so the whole fleet is
+# switched over here; existing overlay2 containers are hidden by the switch and
+# recreated by their service role on the same run.
+- name: Enable containerd image store
+  ansible.builtin.template:
+    src: daemon.json.j2
+    dest: /etc/docker/daemon.json
+    mode: "0644"
+  register: docker_proxy_config
+  when: docker_proxy_enabled | bool
+
+- name: Stat Docker registry mirror marker
+  ansible.builtin.stat:
+    path: /var/lib/docker/.docker-proxy-applied
+  register: docker_proxy_marker
+  when: docker_proxy_enabled | bool
+
+# Restart right away, before any service role pulls images through the cache.
+# The marker also covers hosts where a previous run wrote daemon.json but
+# failed before the daemon was restarted.
+- name: Restart Docker
+  ansible.builtin.service:
+    name: docker
+    state: restarted
+  when:
+    - docker_proxy_enabled | bool
+    - docker_proxy_config.changed or not docker_proxy_marker.stat.exists
+
+- name: Create registry mirror configuration directories
+  ansible.builtin.file:
+    path: "/etc/docker/certs.d/{{ item.name }}"
+    state: directory
+    mode: "0755"
+  loop: "{{ docker_proxy_registries }}"
+  when: docker_proxy_enabled | bool
+
+- name: Configure registry mirrors
+  ansible.builtin.template:
+    src: hosts.toml.j2
+    dest: "/etc/docker/certs.d/{{ item.name }}/hosts.toml"
+    mode: "0644"
+  loop: "{{ docker_proxy_registries }}"
+  when: docker_proxy_enabled | bool
+
+- name: Mark Docker registry mirror as applied
+  ansible.builtin.copy:
+    dest: /var/lib/docker/.docker-proxy-applied
+    content: ""
+    force: false
+    mode: "0644"
+  when: docker_proxy_enabled | bool
+
+- name: Read Docker storage driver
+  ansible.builtin.command: docker info --format "{{ '{{.Driver}}' }}"
+  register: docker_proxy_driver
+  changed_when: false
+  when: docker_proxy_enabled | bool
+
+# Guards against the silent failure mode where Docker keeps the classic store
+# and quietly ignores the certs.d mirrors.
+- name: Assert Docker uses the containerd image store
+  ansible.builtin.assert:
+    that: docker_proxy_driver.stdout == "overlayfs"
+    fail_msg: >-
+      Docker storage driver is {{ docker_proxy_driver.stdout }}, not overlayfs.
+      Registry mirrors in /etc/docker/certs.d are ignored by the classic store;
+      check /etc/docker/daemon.json and that docker-ce is 28 or newer.
+  when: docker_proxy_enabled | bool

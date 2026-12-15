@@ -1,0 +1,4 @@
+server = "{{ item.server }}"
+
+[host."http://{{ docker_proxy_host }}:{{ item.port }}"]
+  capabilities = ["pull", "resolve"]

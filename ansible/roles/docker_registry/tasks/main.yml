@@ -1,0 +1,57 @@
+- name: Create registry cache directories
+  ansible.builtin.file:
+    path: "{{ docker_registry_data_path }}/{{ item.name }}"
+    state: directory
+    mode: "0755"
+  loop: "{{ docker_registry_upstreams }}"
+
+- name: Create registry cache containers
+  community.docker.docker_container:
+    name: "registry-{{ item.name }}"
+    image: "registry:{{ docker_registry_version }}"
+
+    env:
+      REGISTRY_HTTP_ADDR: "0.0.0.0:5000"
+      REGISTRY_LOG_LEVEL: "warn"
+      REGISTRY_PROXY_REMOTEURL: "{{ item.remoteurl }}"
+      REGISTRY_PROXY_TTL: "{{ docker_registry_ttl }}"
+      REGISTRY_STORAGE_DELETE_ENABLED: "true"
+
+    volumes:
+      - "{{ docker_registry_data_path }}/{{ item.name }}:/var/lib/registry:rw"
+
+    ports:
+      - "{{ item.port }}:5000"
+
+    networks: "{{ docker_networks }}"
+    comparisons: "{{ docker_comparisons }}"
+    image_name_mismatch: "{{ docker_image_name_mismatch }}"
+    state: "{{ docker_state }}"
+    restart_policy: "{{ docker_restart_policy }}"
+    pull: "{{ docker_pull }}"
+  loop: "{{ docker_registry_upstreams }}"
+
+- name: Wait for registry cache to be ready
+  ansible.builtin.wait_for:
+    port: "{{ item.port }}"
+  loop: "{{ docker_registry_upstreams }}"
+
+# The registry must be stopped while collecting garbage, otherwise blobs can be
+# removed from under a running process. Clients fall back to the upstream
+# registry while the cache is down. Expired manifests are deleted by the proxy
+# TTL scheduler, so a plain garbage-collect is enough; --delete-untagged would
+# risk removing untagged child manifests of multi-arch images.
+- name: Schedule registry cache garbage collection
+  ansible.builtin.cron:
+    name: "Garbage collect registry-{{ item.name }}"
+    weekday: "0"
+    hour: "4"
+    minute: "0"
+    job: >-
+      docker stop registry-{{ item.name }} &&
+      docker run --rm --entrypoint registry
+      -v {{ docker_registry_data_path }}/{{ item.name }}:/var/lib/registry
+      registry:{{ docker_registry_version }}
+      garbage-collect /etc/distribution/config.yml ;
+      docker start registry-{{ item.name }}
+  loop: "{{ docker_registry_upstreams }}"

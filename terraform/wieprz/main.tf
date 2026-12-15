@@ -550,6 +550,42 @@ module "apt-cacher" {
   unprivileged = true
 }
 
+module "docker-registry" {
+  source = "../modules/lxc_container"
+
+  ostemplate = local.default_ostemplate
+
+  target_node = "pve0"
+  hostname    = "docker-registry"
+
+  password        = var.default_password
+  ssh_public_keys = local.default_ssh_public_keys
+
+  cores  = 1
+  memory = 1024
+
+  network_ip  = "192.168.15.21/24"
+  network_gw  = "192.168.15.1"
+  network_tag = "15"
+
+  nameserver = "192.168.15.1"
+
+  unprivileged = true
+
+  # Cache blobs live on the host, not in the container rootfs.
+  # Create the source directory and give it to the container root (UID 100000) first:
+  #   mkdir -p /mnt/usb1/docker-registry
+  #   chown 100000:100000 /mnt/usb1/docker-registry
+  bind_mounts = [
+    {
+      volume = "/mnt/usb1/docker-registry"
+      mp     = "/mnt/registry"
+      shared = true
+      backup = false
+    }
+  ]
+}
+
 module "mqtt" {
   source = "../modules/lxc_container"
 

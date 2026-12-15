@@ -1,0 +1,18 @@
+docker_registry_version: "3"
+
+# Bind-mounted from the Proxmox host (see terraform/wieprz/main.tf).
+docker_registry_data_path: "/mnt/registry"
+
+# Cached content is expired after 6 months; the weekly garbage collection
+# reclaims the freed blobs.
+docker_registry_ttl: "4380h"
+
+# One pull-through cache per upstream: registry-mirrors only covers Docker Hub,
+# other registries are addressed explicitly on their own port.
+docker_registry_upstreams:
+  - name: dockerhub
+    remoteurl: "https://registry-1.docker.io"
+    port: 5000
+  - name: ghcr
+    remoteurl: "https://ghcr.io"
+    port: 5001

@@ -5,6 +5,7 @@
     - security
 
     - docker
+    - docker_proxy
     - free_llm
 
     - promtail

@@ -5,6 +5,7 @@
     - security
 
     - docker
+    - docker_proxy
     - victoria_metrics
 
     - promtail

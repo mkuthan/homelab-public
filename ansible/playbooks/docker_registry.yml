@@ -1,0 +1,11 @@
+- hosts: docker-registry
+  roles:
+    - apt_proxy
+
+    - security
+
+    - docker
+    - docker_registry
+
+    - promtail
+    - hawser

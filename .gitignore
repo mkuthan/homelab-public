@@ -1,6 +1,7 @@
 .envrc
 .terraform
 .vault
+*.retry
 *.tfbackend
 *.tfplan
 .vscode
