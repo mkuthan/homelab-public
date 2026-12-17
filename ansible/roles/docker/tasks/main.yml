@@ -36,6 +36,44 @@
       - containerd.io
     update_cache: true
 
+- name: Enable containerd image store
+  ansible.builtin.template:
+    src: daemon.json.j2
+    dest: /etc/docker/daemon.json
+    mode: "0644"
+  register: docker_config
+
+- name: Stat containerd snapshotter marker
+  ansible.builtin.stat:
+    path: /var/lib/docker/.docker-proxy-applied
+  register: docker_marker
+
+# Restart before service roles pull images; marker covers interrupted restarts.
+- name: Restart Docker
+  ansible.builtin.service:
+    name: docker
+    state: restarted
+  when: docker_config.changed or not docker_marker.stat.exists
+
+- name: Mark containerd snapshotter as applied
+  ansible.builtin.copy:
+    dest: /var/lib/docker/.docker-proxy-applied
+    content: ""
+    force: false
+    mode: "0644"
+
+- name: Read Docker storage driver
+  ansible.builtin.command: docker info --format "{{ '{{.Driver}}' }}"
+  register: docker_driver
+  changed_when: false
+
+- name: Assert Docker uses the containerd image store
+  ansible.builtin.assert:
+    that: docker_driver.stdout == "overlayfs"
+    fail_msg: >-
+      Docker storage driver is {{ docker_driver.stdout }}, not overlayfs.
+      Check /etc/docker/daemon.json and that docker-ce is 28 or newer.
+
 - name: Create Docker network
   community.docker.docker_network:
     name: "{{ docker_network }}"
