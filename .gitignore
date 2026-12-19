@@ -1,4 +1,4 @@
-.envrc
+.env
 .terraform
 .vault
 *.retry

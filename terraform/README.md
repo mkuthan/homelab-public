@@ -1,7 +1,8 @@
 # Terraform
 
 All sensitive data is configured as environment variables.
-See `.envrc.default` files for a list of required variables.
+See `.env.default` files for a list of required variables.
+Run `mise trust` once per directory after cloning.
 
 Backend configuration is stored in `config.gcs.tfbackend` files.
 

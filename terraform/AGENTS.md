@@ -26,7 +26,7 @@ Terraform-based homelab infrastructure managing cloud resources on Google Cloud 
 - `modules/` - Reusable Terraform modules (gcs_bucket, lxc_container)
 - `tailscale/` - Tailscale network configuration
 - `wieprz/` - Proxmox LXC containers configuration
-- `.envrc.default` - Template for required environment variables
+- `.env.default` - Template for required environment variables
 - `config.gcs.tfbackend` - Backend configuration for remote state
 
 ## Terraform conventions
@@ -34,12 +34,12 @@ Terraform-based homelab infrastructure managing cloud resources on Google Cloud 
 - **State management**: Use GCS backend for remote state storage
 - **Variables**: Define in `variables.tf`, never hardcode sensitive values
 - **Modules**: Create reusable modules for common patterns (e.g., lxc_container)
-- **Environment variables**: Use `.envrc` files for sensitive data (see `.envrc.default` templates)
+- **Environment variables**: Use `.env` files for sensitive data (see `.env.default` templates)
 - **Version pinning**: Pin provider versions for reproducibility
 
 ## Security
 
 - Never commit secrets, passwords, or API keys
-- Use environment variables for sensitive data (configured via `.envrc` files)
-- Keep `.envrc` files out of version control (add to `.gitignore`)
+- Use environment variables for sensitive data (configured via `.env` files)
+- Keep `.env` files out of version control (add to `.gitignore`)
 - Use `pm_tls_insecure = true` only for internal homelab networks

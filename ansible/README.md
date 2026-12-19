@@ -37,7 +37,8 @@ ansible-galaxy install -r requirements.yml  --force
 ## Ansible setup
 
 All sensitive data is configured as environment variables.
-See `.envrc.default` files for a list of required variables.
+See `.env.default` files for a list of required variables.
+Run `mise trust` once per directory after cloning.
 
 All host and group variables are encrypted with Ansible vault, password file is `.vault`.
 
