@@ -21,7 +21,7 @@
   ansible.builtin.user:
     name: "{{ dev_user_name }}"
     password: "*"
-    shell: /bin/bash
+    shell: "{{ dev_user_shell }}"
     group: sudo
 
 - name: Set authorized key

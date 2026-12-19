@@ -1,4 +1,5 @@
 dev_user_name: "dev"
+dev_user_shell: "/bin/zsh"
 dev_user_authorized_key: "{{ lookup('file', '~/.ssh/id_rsa.pub') }}"
 
 dev_packages:
