@@ -21,8 +21,10 @@ omada_controller_prometheus_exporter_healthcheck_test:
     "wget",
     "--spider",
     "-q",
-    "http://localhost:9202/metrics",
+    "http://localhost:9202/healthz",
   ]
 
 omada_controller_prometheus_exporter_user: "viewer"
 omada_controller_prometheus_exporter_password: ""
+omada_controller_prometheus_exporter_client_id: ""
+omada_controller_prometheus_exporter_client_secret: ""
