@@ -9,7 +9,7 @@ terraform {
   required_providers {
     proxmox = {
       source  = "telmate/proxmox"
-      version = "= 3.0.2-rc07"
+      version = "= 3.0.2-rc10"
     }
   }
 }
@@ -337,8 +337,9 @@ module "paperless-ngx" {
   password        = var.default_password
   ssh_public_keys = local.default_ssh_public_keys
 
-  cores  = 2
-  memory = 4096
+  cores       = 2
+  memory      = 4096
+  rootfs_size = "20G"
 
   network_ip = "192.168.10.16/24"
   network_gw = "192.168.10.1"
