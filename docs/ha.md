@@ -63,17 +63,18 @@ Retired integrations:
 ## Apps
 
 * AppDaemon
+* EMHASS
 * ESPHome Device Builder
+* Home Assistant MCP Server
 * Open Wake World
 * Pipper
 * SQLite Web
 * Studio Code Server
-* Whsiper
+* Whisper
 * Zigbee2MQTT Proxy
 
 Retired apps:
 
-* Home Assistant MCP Server
 * Music Assistant Server
 
 ## Dashboard add-ons
