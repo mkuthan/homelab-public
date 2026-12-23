@@ -3,6 +3,7 @@
     name:
       - gpg
       - python3-debian
+    update_cache: true
 
 - name: Add Grafana repository (deb822)
   ansible.builtin.deb822_repository:
