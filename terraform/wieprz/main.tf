@@ -426,7 +426,28 @@ module "immich" {
   ]
 }
 
-# 192.168.10.20 - available
+module "wealthfolio" {
+  source = "../modules/lxc_container"
+
+  ostemplate = local.default_ostemplate
+
+  target_node = "pve0"
+  hostname    = "wealthfolio"
+
+  password        = var.default_password
+  ssh_public_keys = local.default_ssh_public_keys
+
+  cores  = 1
+  memory = 1024
+
+  network_ip = "192.168.10.20/24"
+  network_gw = "192.168.10.1"
+
+  nameserver = "192.168.10.1"
+
+  unprivileged = true
+}
+
 # 192.168.10.21 - available
 
 module "jellyfin" {

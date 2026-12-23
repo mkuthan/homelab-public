@@ -1,0 +1,18 @@
+# https://github.com/wealthfolio/wealthfolio/blob/main/docs/self-host/README.md
+wealthfolio_version: "latest"
+
+wealthfolio_ports:
+  - "8088:8088"
+
+wealthfolio_healthcheck_test:
+  [
+    "CMD",
+    "wget",
+    "--quiet",
+    "--tries=1",
+    "--spider",
+    "http://127.0.0.1:8088/api/v1/healthz",
+  ]
+
+wealthfolio_secret_key: ""
+wealthfolio_auth_password_hash: ""

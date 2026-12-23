@@ -1,0 +1,46 @@
+- name: Verify Wealthfolio variables are defined
+  ansible.builtin.assert:
+    that:
+      - wealthfolio_secret_key is defined and wealthfolio_secret_key | length > 0
+      - wealthfolio_auth_password_hash is defined and wealthfolio_auth_password_hash | length > 0
+    fail_msg: >-
+      wealthfolio_secret_key and wealthfolio_auth_password_hash must be defined
+
+- name: Create Wealthfolio volumes
+  community.docker.docker_volume:
+    volume_name: "{{ item }}"
+  loop:
+    - wealthfolio-data
+
+- name: Create Wealthfolio container
+  community.docker.docker_container:
+    name: wealthfolio
+    image: wealthfolio/wealthfolio:{{ wealthfolio_version }}
+
+    env:
+      WF_LISTEN_ADDR: "0.0.0.0:8088"
+      WF_DB_PATH: "/data/wealthfolio.db"
+      WF_SECRET_KEY: "{{ wealthfolio_secret_key }}"
+      WF_AUTH_PASSWORD_HASH: "{{ wealthfolio_auth_password_hash }}"
+      WF_AUTH_REQUIRED: "true"
+      WF_CORS_ALLOW_ORIGINS: "https://wealthfolio.{{ ansible_facts['domain'] }}"
+      WF_DB_REQUIRE_ENCRYPTION: "false"
+
+    volumes:
+      - wealthfolio-data:/data:rw
+
+    ports: "{{ wealthfolio_ports | default([]) }}"
+
+    healthcheck:
+      test: "{{ wealthfolio_healthcheck_test }}"
+
+    networks: "{{ docker_networks }}"
+    comparisons: "{{ docker_comparisons }}"
+    image_name_mismatch: "{{ docker_image_name_mismatch }}"
+    state: "{{ docker_state }}"
+    restart_policy: "{{ docker_restart_policy }}"
+    pull: "{{ docker_pull }}"
+
+- name: Register Wealthfolio container name
+  ansible.builtin.set_fact:
+    wealthfolio_container_name: "wealthfolio"

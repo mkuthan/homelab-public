@@ -1,0 +1,13 @@
+- hosts: wealthfolio
+  roles:
+    - apt_proxy
+
+    - security
+
+    - docker
+    - docker_proxy
+
+    - wealthfolio
+
+    - promtail
+    - hawser
