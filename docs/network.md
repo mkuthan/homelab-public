@@ -127,6 +127,9 @@ VLANs ACLs:
 * `192.168.40.10-99` - IoT devices (DHCP reservations)
 * `192.168.40.100-254` - DHCP
 
+> [!NOTE]
+> Solis datalogger `192.168.40.14` has WAN access blocked on the firewall
+
 ### Guest LAN
 
 * `192.168.50.1` - gateway

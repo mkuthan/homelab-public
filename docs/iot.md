@@ -6,7 +6,7 @@
 * Energy meter Shelly 3EM - `192.168.40.11`
 * Dishwasher Boash SMV4HTX31E - `192.168.40.12`
 * Zigbee controller SLZB-06-1 - `192.168.40.13`
-* Solis Datalogger S2-WL-ST - `192.168.40.14`
+* Solis Datalogger S2-WL-ST - `192.168.40.14` (WAN blocked)
 * Water meter (ESP32 + C1101) - `192.168.40.15`
 * Roomba 965 - `192.168.40.16`
 * HeishaMon Small v1.5 - `192.168.40.17`

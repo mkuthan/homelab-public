@@ -112,7 +112,8 @@ Feed-In Priority Mode:
 ## Data logger
 
 - Model: *S2-WL-ST*
-- Version: *100121d0*
+- Version: *10010222* (9.11.2026)
+- WAN access: blocked on firewall (25.12.2026)
 
 ## Battery
 

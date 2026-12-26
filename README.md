@@ -49,18 +49,18 @@ Ansible playbooks manage all the services and configurations, for example:
 * Jellyfin
 * Kodi
 * Loki
-* Mailrise
+* Mailrise (retired)
 * Mosqquitto
-* NUT
+* NUT (retired)
 * Omada Software Controller
-* Open Web UI
+* Open Web UI (retired)
 * Paperless NGX
 * Proxmox Backup Server
 * Prometheus
 * Raspotify
 * RClone
 * Samba
-* SearXNG
+* SearXNG (retired)
 * Shairport
 * Stirling PDF
 * Tailscale
@@ -70,7 +70,7 @@ Ansible playbooks manage all the services and configurations, for example:
 * Vaultwarden
 * VictoriaMetrics
 * Wealthfolio
-* Whoogle
+* Whoogle (retired)
 * Zigbee2MQTT
 * see [ansible/roles](ansible/roles) for more
 
